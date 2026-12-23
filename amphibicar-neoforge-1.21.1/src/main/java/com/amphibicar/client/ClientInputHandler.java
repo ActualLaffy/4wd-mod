@@ -19,7 +19,7 @@ public final class ClientInputHandler {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null) return;
+        if (player == null || mc.isPaused()) return;
 
         if (player.getVehicle() instanceof AmphibiousCarEntity car && car.getControllingPassenger() == player) {
             boolean forward = player.input.up;
